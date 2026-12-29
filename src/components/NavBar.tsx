@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { FaHome, FaBriefcase, FaTools, FaProjectDiagram, FaEnvelope } from 'react-icons/fa';
+import { FaHome, FaBriefcase, FaGraduationCap, FaTools, FaProjectDiagram, FaEnvelope, FaTrophy, FaBookOpen } from 'react-icons/fa';
 import './Navbar.css';
 import netflixLogo from '../images/logo-2.png';
 import blueImage from '../images/blue.png';
@@ -38,9 +38,12 @@ const Navbar: React.FC = () => {
           </Link>
           <ul className="navbar-links">
             <li><Link to="/browse">Home</Link></li>
-            <li><Link to="/work-experience">Professional</Link></li>
+            <li><Link to="/work-experience">Experience</Link></li>
+            <li><Link to="/education">Education</Link></li>
             <li><Link to="/skills">Skills</Link></li>
             <li><Link to="/research">Research</Link></li>
+            <li><Link to="/conference-rankings">Conference Tracker</Link></li>
+            <li><Link to="/journals">Journal Tracker</Link></li>
             <li><Link to="/contact-me">Contact</Link></li>
           </ul>
         </div>
@@ -64,9 +67,12 @@ const Navbar: React.FC = () => {
         </div>
         <ul>
           <li><Link to="/browse" onClick={closeSidebar}><FaHome /> Home</Link></li>
-          <li><Link to="/work-experience" onClick={closeSidebar}><FaBriefcase /> Professional</Link></li>
+          <li><Link to="/work-experience" onClick={closeSidebar}><FaBriefcase /> Experience</Link></li>
+          <li><Link to="/education" onClick={closeSidebar}><FaGraduationCap /> Education</Link></li>
           <li><Link to="/skills" onClick={closeSidebar}><FaTools /> Skills</Link></li>
           <li><Link to="/research" onClick={closeSidebar}><FaProjectDiagram /> Research</Link></li>
+          <li><Link to="/conference-rankings" onClick={closeSidebar}><FaTrophy /> Conference Tracker</Link></li>
+          <li><Link to="/journals" onClick={closeSidebar}><FaBookOpen /> Journal Tracker</Link></li>
           <li><Link to="/contact-me" onClick={closeSidebar}><FaEnvelope /> Contact</Link></li>
         </ul>
       </div>

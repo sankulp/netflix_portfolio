@@ -109,6 +109,9 @@ export interface InvitedTalk {
   location?: string;
   description?: string;
   link?: string;
+  certificateLink?: string;
+  slidesLink?: string;
+  proofImages?: Array<{ url: string } | string>;
 }
 
 export interface AtAGlance {
@@ -143,3 +146,16 @@ export interface FunFact {
 
 
 
+
+export interface WhatsNewItem {
+  id?: string;
+  title: string;
+  status: 'Recent' | 'Upcoming' | string;
+  date: string;
+  location: string;
+  category?: string;
+  summary: string;
+  coverImage?: { url: string } | string;
+  gallery?: Array<{ url: string } | string>;
+  link?: string;
+}

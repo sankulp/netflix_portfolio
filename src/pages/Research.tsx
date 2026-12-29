@@ -1,7 +1,7 @@
 import React from 'react';
 import './Research.css';
 import { Link } from 'react-router-dom';
-import { FaMicroscope, FaBrain, FaHospitalAlt, FaArrowRight, FaBookOpen } from 'react-icons/fa';
+import { FaMicroscope, FaBrain, FaLightbulb, FaArrowRight, FaBookOpen } from 'react-icons/fa';
 
 const Research: React.FC = () => {
   return (
@@ -9,35 +9,35 @@ const Research: React.FC = () => {
       <div className="research-header">
         <h2 className="research-title">🔬 Doctoral Research Overview</h2>
         <p className="research-subtitle">
-          Department of Computer Science & Engineering, Delhi Technological University (DTU)
+          Department of Computer Science &amp; Engineering, Delhi Technological University (DTU)
         </p>
       </div>
 
       <div className="research-main-card">
-        <h3>AI-Driven Oral Oncology & Healthcare Machine Learning</h3>
+        <h3>AI-Driven Healthcare &amp; Medical Imaging Research</h3>
         <p className="research-lead-text">
-          My primary research centers on developing robust, interpretable deep learning models for the early detection and risk stratification of oral cancer from medical and clinical imaging. By combining convolutional neural networks, vision transformers, and multimodal learning techniques, we aim to bridge the gap between algorithmic accuracy and real-world clinical deployment.
+          My research focuses on designing reliable, interpretable machine learning and deep learning systems for healthcare diagnostics and clinical decision support. By uniting computer vision, modern neural architectures, and multimodal clinical data, I aim to translate academic AI research into practical, trustworthy medical tools.
         </p>
 
         <div className="research-pillars">
           <div className="pillar-card">
-            <h4><FaBrain color="#e50914" style={{ marginRight: 8 }} /> Deep Learning in Oncology</h4>
+            <h4><FaBrain color="#e50914" style={{ marginRight: 8 }} /> Area of Expertise</h4>
             <p>
-              Investigating transfer learning, attention mechanisms, and self-supervised architectures on limited and heterogeneous clinical datasets to identify subtle neoplastic tissue patterns.
+              Deep learning architectures, convolutional neural networks, vision transformers, medical image analysis, computer vision pipelines, and end-to-end model training &amp; evaluation.
             </p>
           </div>
 
           <div className="pillar-card">
-            <h4><FaHospitalAlt color="#e50914" style={{ marginRight: 8 }} /> Clinical Translation</h4>
+            <h4><FaLightbulb color="#e50914" style={{ marginRight: 8 }} /> Area of Interest</h4>
             <p>
-              Working towards point-of-care decision support systems that provide explainable diagnostic insights to oncologists, pathologists, and dental practitioners.
+              Explainable AI in clinical settings, multimodal foundation models, self-supervised learning on limited medical datasets, generative AI, and edge-deployable healthcare systems.
             </p>
           </div>
 
           <div className="pillar-card">
-            <h4><FaMicroscope color="#e50914" style={{ marginRight: 8 }} /> Multimodal Medical Data</h4>
+            <h4><FaMicroscope color="#e50914" style={{ marginRight: 8 }} /> Area of Research</h4>
             <p>
-              Exploring the synergy between photographic tissue captures, histopathological images, and structured clinical records for comprehensive patient evaluation.
+              AI-assisted oral cancer and oncology detection, early lesion classification, histopathological &amp; photographic tissue analysis, and clinically grounded risk stratification.
             </p>
           </div>
         </div>

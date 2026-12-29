@@ -5,6 +5,7 @@ import './ProfilePage.css';
 import ProfileBanner from './ProfileBanner';
 import TopPicksRow from './TopPicksRow';
 import ContinueWatching from './ContinueWatching';
+import WhatsNew from './WhatsNew';
 type ProfileType = 'Recruiter' | 'Academician' | 'Collaborator' | 'Visitor';
 
 const ProfilePage: React.FC = () => {
@@ -26,6 +27,7 @@ const ProfilePage: React.FC = () => {
       </div>
       <TopPicksRow profile={profile} />
       <ContinueWatching profile={profile} />
+      <WhatsNew />
     </>
   );
 };

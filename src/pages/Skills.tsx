@@ -54,6 +54,19 @@ const iconMap: { [key: string]: JSX.Element } = {
 };
 
 
+function getSkillIcon(skill: Skill): JSX.Element {
+  const nameLower = (skill.name || '').toLowerCase();
+  if (nameLower.includes('pytorch')) return <SiPytorch />;
+  if (nameLower.includes('tensorflow') || nameLower.includes('keras')) return <SiTensorflow />;
+  if (nameLower.includes('computer vision') || nameLower.includes('opencv')) return <SiOpencv />;
+  if (nameLower.includes('generative') || nameLower.includes('rag') || nameLower.includes('llm')) return <FaBrain />;
+  if (nameLower.includes('power bi')) return <SiPowerbi />;
+  if (nameLower.includes('sql') || nameLower.includes('analytics')) return <FaDatabase />;
+  if (nameLower.includes('embedded') || nameLower.includes('edge')) return <FaMicrochip />;
+  if (nameLower.includes('python')) return <FaPython />;
+  return iconMap[skill.icon] || <FaBrain />;
+}
+
 const Skills: React.FC = () => {
 
   const [skillsData, setSkillsData] = useState<Skill[]>([]);
@@ -69,22 +82,41 @@ const Skills: React.FC = () => {
 
   if (skillsData.length === 0) return <div>Loading...</div>;
 
-  const skillsByCategory = skillsData.reduce((acc: any, skill: any) => {
-    if (!acc[skill.category]) acc[skill.category] = [];
-    acc[skill.category].push(skill);
+  const skillsByCategory = skillsData.reduce((acc: Record<string, Skill[]>, skill: Skill) => {
+    const cat = (skill.category || '').trim();
+    // Remove standalone "Programming" / "Programming & Core" category as requested
+    if (!cat || cat.toLowerCase().includes('programming')) return acc;
+    if (!acc[cat]) acc[cat] = [];
+    acc[cat].push(skill);
     return acc;
   }, {});
 
+  // Order: Medical Imaging -> Deep Learning -> Hardware & Edge -> Analytics -> others
+  const getCategoryPriority = (cat: string): number => {
+    const lower = cat.toLowerCase();
+    if (lower.includes('medical') || lower.includes('imaging')) return 1;
+    if (lower.includes('deep') || lower.includes('ai') || lower.includes('machine')) return 2;
+    if (lower.includes('hardware') || lower.includes('edge')) return 3;
+    if (lower.includes('analytics') || lower.includes('data')) return 4;
+    return 5;
+  };
+
+  const orderedCategories = Object.keys(skillsByCategory).sort((a, b) => {
+    const pA = getCategoryPriority(a);
+    const pB = getCategoryPriority(b);
+    if (pA !== pB) return pA - pB;
+    return a.localeCompare(b);
+  });
 
   return (
     <div className="skills-container">
-      {Object.keys(skillsByCategory).map((category, index) => (
+      {orderedCategories.map((category, index) => (
         <div key={index} className="skill-category">
           <h3 className="category-title">{category}</h3>
           <div className="skills-grid">
             {skillsByCategory[category].map((skill: any, idx: number) => (
               <div key={idx} className="skill-card">
-                <div className="icon">{iconMap[skill.icon] || <FaBrain />}</div>
+                <div className="icon">{getSkillIcon(skill)}</div>
                 <h3 className="skill-name">
                   {skill.name.split('').map((letter: any, i: number) => (
                     <span key={i} className="letter" style={{ animationDelay: `${i * 0.05}s` }}>

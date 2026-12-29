@@ -21,6 +21,7 @@ import OpenToCollaborate from './pages/OpenToCollaborate';
 import CurrentlyPage from './pages/Currently';
 import FunFacts from './pages/FunFacts';
 import ConferenceRankings from './pages/ConferenceRankings';
+import Journals from './pages/Journals';
 
 const App: React.FC = () => {
   return (
@@ -39,6 +40,7 @@ const App: React.FC = () => {
       <Route path="/peer-reviewed-conferences" element={<Layout><PeerReviewedConferences /></Layout>} />
       <Route path="/conference-reviews" element={<Layout><PeerReviewedConferences /></Layout>} />
       <Route path="/conference-rankings" element={<Layout><ConferenceRankings /></Layout>} />
+      <Route path="/journals" element={<Layout><Journals /></Layout>} />
       <Route path="/research-interests" element={<Layout><ResearchInterests /></Layout>} />
       <Route path="/invited-talks" element={<Layout><InvitedTalks /></Layout>} />
       <Route path="/at-a-glance" element={<Layout><AtAGlancePage /></Layout>} />

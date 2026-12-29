@@ -6,6 +6,7 @@ import { FaStar as StarIcon } from 'react-icons/fa';
 import './Education.css';
 import { TimelineItem } from '../types';
 import { getTimeline } from '../queries/getTimeline';
+import { sortTimelineDescending, formatSummaryLines } from '../utils/timelineSort';
 
 const Education: React.FC = () => {
   const [timeLineData, setTimeLineData] = useState<TimelineItem[] | null>(null);
@@ -13,8 +14,8 @@ const Education: React.FC = () => {
   useEffect(() => {
     async function fetchTimelineItem() {
       const data = await getTimeline();
-      // Filter for education entries only
-      setTimeLineData(data.filter(item => item.timelineType === 'education'));
+      const eduOnly = data.filter((item) => item.timelineType === 'education');
+      setTimeLineData(sortTimelineDescending(eduOnly));
     }
     fetchTimelineItem();
   }, []);
@@ -25,37 +26,86 @@ const Education: React.FC = () => {
     <>
       <div className="timeline-container">
         <h2 className="timeline-title">🎓 Education</h2>
-        <p className="timeline-subtitle">Academic background and qualifications</p>
+        <p className="timeline-subtitle">Academic qualifications (most recent first)</p>
       </div>
       <VerticalTimeline>
-        {timeLineData.map((item, index) => (
-          <VerticalTimelineElement
-            key={index}
-            className="vertical-timeline-element--education"
-            contentStyle={{ background: 'rgb(219, 32, 44)', color: '#fff' }}
-            contentArrowStyle={{ borderRight: '7px solid rgb(219, 32, 44)' }}
-            date={item.dateRange}
-            iconStyle={{ background: 'rgb(219, 32, 44)', color: '#fff' }}
-            icon={<SchoolIcon />}
-          >
-            <div style={{ color: '#fff' }}>
-              <h3 className="vertical-timeline-element-title">{item.name}</h3>
-              <h4 className="vertical-timeline-element-subtitle" style={{ color: 'rgba(255,255,255,0.85)' }}>
-                {item.title}
-              </h4>
-              {item.techStack && (
-                <p style={{ marginTop: '8px', fontSize: '0.9rem', color: 'rgba(255,255,255,0.75)' }}>
-                  🔬 {item.techStack}
-                </p>
-              )}
-              {item.summaryPoints && (
-                <p style={{ marginTop: '8px', fontSize: '0.9rem', color: 'rgba(255,255,255,0.9)' }}>
-                  {item.summaryPoints}
-                </p>
-              )}
-            </div>
-          </VerticalTimelineElement>
-        ))}
+        {timeLineData.map((item, index) => {
+          const lines = formatSummaryLines(item.summaryPoints);
+
+          return (
+            <VerticalTimelineElement
+              key={index}
+              className="vertical-timeline-element--education"
+              contentStyle={{
+                background: '#24181a',
+                color: '#fff',
+                borderTop: '3px solid #DB202C',
+                boxShadow: '0 6px 20px rgba(0, 0, 0, 0.4)',
+              }}
+              contentArrowStyle={{ borderRight: '7px solid #24181a' }}
+              date={item.dateRange}
+              iconStyle={{ background: 'rgb(219, 32, 44)', color: '#fff' }}
+              icon={<SchoolIcon />}
+            >
+              <div style={{ color: '#fff', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'baseline' }}>
+                  <span style={{ fontSize: '0.78rem', fontWeight: 700, textTransform: 'uppercase', color: '#9ca3af' }}>
+                    Degree:
+                  </span>
+                  <h3 className="vertical-timeline-element-title" style={{ margin: 0 }}>
+                    {item.title}
+                  </h3>
+                </div>
+
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'baseline' }}>
+                  <span style={{ fontSize: '0.78rem', fontWeight: 700, textTransform: 'uppercase', color: '#9ca3af' }}>
+                    Institute:
+                  </span>
+                  <h4
+                    className="vertical-timeline-element-subtitle"
+                    style={{ margin: 0, color: 'rgba(255,255,255,0.88)' }}
+                  >
+                    {item.name}
+                  </h4>
+                </div>
+
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'baseline' }}>
+                  <span style={{ fontSize: '0.78rem', fontWeight: 700, textTransform: 'uppercase', color: '#9ca3af' }}>
+                    Duration:
+                  </span>
+                  <span style={{ fontSize: '0.9rem', color: '#d1d5db' }}>{item.dateRange}</span>
+                </div>
+
+                {item.techStack && (
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'baseline' }}>
+                    <span style={{ fontSize: '0.78rem', fontWeight: 700, textTransform: 'uppercase', color: '#9ca3af' }}>
+                      Specialization:
+                    </span>
+                    <span style={{ fontSize: '0.9rem', color: '#fca5a5', fontWeight: 600 }}>
+                      {item.techStack}
+                    </span>
+                  </div>
+                )}
+
+                {lines.length > 0 && (
+                  <ul
+                    style={{
+                      margin: '8px 0 0',
+                      paddingLeft: '18px',
+                      fontSize: '0.88rem',
+                      color: 'rgba(255,255,255,0.9)',
+                      lineHeight: 1.45,
+                    }}
+                  >
+                    {lines.map((line, lIdx) => (
+                      <li key={lIdx}>{line}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </VerticalTimelineElement>
+          );
+        })}
         <VerticalTimelineElement
           iconStyle={{ background: 'rgb(16, 204, 82)', color: '#fff' }}
           icon={<StarIcon />}

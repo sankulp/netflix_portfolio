@@ -30,12 +30,16 @@ const ContactMe: React.FC = () => {
   const summary = userData?.summary || "Doctoral researcher at Delhi Technological University working on deep learning for oral cancer detection and healthcare machine learning.";
   const company = userData?.companyUniversity || "Delhi Technological University (DTU)";
   const linkedinUrl = (userData?.linkedinProfile || userData?.linkedin_profile) || userData?.linkedinLink || "https://linkedin.com/in/sankulp-khera";
-  const emails = userData?.emails || userData?.email || "sankulpkhera@dtu.ac.in";
+  const emails = userData?.emails || userData?.email || "sankulpkhera29@gmail.com";
   const orcidUrl = (userData?.orcidLink || userData?.orcid_link) || "https://orcid.org";
   const avatarUrl = userData?.profilePicture?.url || defaultAvatar;
 
-  // Split multiple emails if separated by comma or space
-  const emailList = emails.split(/[,;\s]+/).filter(Boolean);
+  // Put sankulpkhera29@gmail.com as primary email first, then any additional CMS emails
+  const rawEmails = emails.split(/[,;\s]+/).filter(Boolean);
+  const emailList = [
+    'sankulpkhera29@gmail.com',
+    ...rawEmails.filter((e) => e.toLowerCase() !== 'sankulpkhera29@gmail.com'),
+  ];
 
   if (loading) {
     return (

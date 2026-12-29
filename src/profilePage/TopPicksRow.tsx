@@ -1,7 +1,8 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import './TopPicksRow.css';
-import { FaCode, FaBriefcase, FaCertificate, FaHandsHelping, FaProjectDiagram, FaBook, FaGraduationCap, FaUser, FaTrophy } from 'react-icons/fa';
+import { FaCode, FaBriefcase, FaCertificate, FaHandsHelping, FaProjectDiagram, FaBook, FaGraduationCap, FaUser } from 'react-icons/fa';
+import { getCardArt } from '../utils/cardArt';
 
 type ProfileType = 'Recruiter' | 'Academician' | 'Collaborator' | 'Visitor';
 
@@ -11,32 +12,30 @@ interface TopPicksRowProps {
 
 const topPicksConfig = {
   Recruiter: [
-    { title: "Work Experience", imgSrc: "https://picsum.photos/seed/workexp/250/200", icon: <FaBriefcase />, route: "/work-experience" },
-    { title: "Education", imgSrc: "https://picsum.photos/seed/education/250/200", icon: <FaGraduationCap />, route: "/education" },
-    { title: "Skills", imgSrc: "https://picsum.photos/seed/skills/250/200", icon: <FaCode />, route: "/skills" },
-    { title: "Certifications", imgSrc: "https://picsum.photos/seed/certifications/250/200", icon: <FaCertificate />, route: "/certifications" },
-    { title: "Peer Reviewed Conferences", imgSrc: "https://picsum.photos/seed/recommendations/250/200", icon: <FaHandsHelping />, route: "/peer-reviewed-conferences" },
+    { title: "Work Experience", imgSrc: getCardArt('experience'), icon: <FaBriefcase />, route: "/work-experience" },
+    { title: "Education", imgSrc: getCardArt('education'), icon: <FaGraduationCap />, route: "/education" },
+    { title: "Skills", imgSrc: getCardArt('skills'), icon: <FaCode />, route: "/skills" },
+    { title: "Certifications", imgSrc: getCardArt('certifications'), icon: <FaCertificate />, route: "/certifications" },
+    { title: "Peer Reviewed Conferences", imgSrc: getCardArt('conferences'), icon: <FaHandsHelping />, route: "/peer-reviewed-conferences" },
   ],
   Academician: [
-    { title: "Research", imgSrc: "https://picsum.photos/seed/coding/250/200", route: "/research", icon: <FaBook /> },
-    { title: "Publications", imgSrc: "https://picsum.photos/seed/development/250/200", route: "/publications", icon: <FaProjectDiagram /> },
-    { title: "Peer Reviewed Conferences", imgSrc: "https://picsum.photos/seed/work/250/200", route: "/peer-reviewed-conferences", icon: <FaHandsHelping /> },
-    { title: "Research Interests", imgSrc: "https://picsum.photos/seed/networking/250/200", route: "/research-interests", icon: <FaBriefcase /> },
-    { title: "A* & A Conferences", imgSrc: "https://picsum.photos/seed/conferences/250/200", route: "/conference-rankings", icon: <FaTrophy /> },
+    { title: "Research", imgSrc: getCardArt('research'), route: "/research", icon: <FaBook /> },
+    { title: "Publications", imgSrc: getCardArt('publications'), route: "/publications", icon: <FaProjectDiagram /> },
+    { title: "Peer Reviewed Conferences", imgSrc: getCardArt('conferences'), route: "/peer-reviewed-conferences", icon: <FaHandsHelping /> },
+    { title: "Research Interests", imgSrc: getCardArt('interests'), route: "/research-interests", icon: <FaBriefcase /> },
   ],
   Collaborator: [
-    { title: "Research Interests", imgSrc: "https://picsum.photos/seed/networking/250/200", route: "/research-interests", icon: <FaHandsHelping /> },
-    { title: "Skills", imgSrc: "https://picsum.photos/seed/call/250/200", route: "/skills", icon: <FaCode /> },
-    { title: "Work Experience", imgSrc: "https://picsum.photos/seed/planning/250/200", route: "/work-experience", icon: <FaBriefcase /> },
-    { title: "Publications", imgSrc: "https://picsum.photos/seed/resume/250/200", route: "/publications", icon: <FaProjectDiagram /> },
-    { title: "A* & A Conferences", imgSrc: "https://picsum.photos/seed/conferences/250/200", route: "/conference-rankings", icon: <FaTrophy /> },
+    { title: "Research Interests", imgSrc: getCardArt('interests'), route: "/research-interests", icon: <FaHandsHelping /> },
+    { title: "Skills", imgSrc: getCardArt('skills'), route: "/skills", icon: <FaCode /> },
+    { title: "Work Experience", imgSrc: getCardArt('experience'), route: "/work-experience", icon: <FaBriefcase /> },
+    { title: "Publications", imgSrc: getCardArt('publications'), route: "/publications", icon: <FaProjectDiagram /> },
   ],
   Visitor: [
-    { title: "About", imgSrc: "https://picsum.photos/seed/music/250/200", route: "/about", icon: <FaUser /> },
-    { title: "Work Experience", imgSrc: "https://picsum.photos/seed/innovation/250/200", route: "/work-experience", icon: <FaBriefcase /> },
-    { title: "Education", imgSrc: "https://picsum.photos/seed/educationvis/250/200", route: "/education", icon: <FaGraduationCap /> },
-    { title: "Research", imgSrc: "https://picsum.photos/seed/books/250/200", route: "/research", icon: <FaBook /> },
-    { title: "Skills", imgSrc: "https://picsum.photos/seed/connect/250/200", route: "/skills", icon: <FaCode /> },
+    { title: "About", imgSrc: getCardArt('about'), route: "/about", icon: <FaUser /> },
+    { title: "Work Experience", imgSrc: getCardArt('experience'), route: "/work-experience", icon: <FaBriefcase /> },
+    { title: "Education", imgSrc: getCardArt('education'), route: "/education", icon: <FaGraduationCap /> },
+    { title: "Research", imgSrc: getCardArt('research'), route: "/research", icon: <FaBook /> },
+    { title: "Skills", imgSrc: getCardArt('skills'), route: "/skills", icon: <FaCode /> },
   ]
 };
 
