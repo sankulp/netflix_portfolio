@@ -7,9 +7,9 @@ const About: React.FC = () => {
       <h2 className="page-title">👋 About Sankulp</h2>
       <div className="about-card">
         <p className="about-summary">
-          A doctoral researcher and AI practitioner working at the intersection of machine learning and healthcare, 
-          with active research in AI-driven oral cancer detection and a broader interest in building intelligent systems across 
-          clinical and medical imaging domains.
+          A doctoral researcher and AI practitioner building trustworthy AI systems for healthcare, 
+          exploring explainable, reliable, and clinically grounded machine learning across medical imaging, 
+          diagnostics, and decision-support domains.
         </p>
         <p className="about-summary">
           Currently based at the Department of Computer Science & Engineering, Delhi Technological University. 

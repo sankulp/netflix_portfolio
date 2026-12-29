@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import './ProfileBanner.css';
 import PlayButton from '../components/PlayButton';
 import MoreInfoButton from '../components/MoreInfoButton';
@@ -6,8 +7,7 @@ import { getProfileBanner } from '../queries/getProfileBanner';
 import { ProfileBanner as ProfileBannerType } from '../types';
 
 const ProfileBanner: React.FC = () => {
-
-
+  const navigate = useNavigate();
   const [bannerData, setBannerData] = useState<ProfileBannerType | null>(null);
 
   useEffect(() => {
@@ -21,18 +21,12 @@ const ProfileBanner: React.FC = () => {
   if (!bannerData) return <div>Loading...</div>;
 
   const handlePlayClick = () => {
-    if (!bannerData?.resumeLink) return;
-    const resumeUrl = typeof bannerData.resumeLink === 'string'
-      ? bannerData.resumeLink
-      : bannerData.resumeLink.url;
-    if (resumeUrl) {
-      window.open(resumeUrl, '_blank');
-    }
+    navigate('/cv');
   };
 
-  const handleLinkedinClick = () => { 
+  const handleLinkedinClick = () => {
     window.open(bannerData.linkedinLink, '_blank');
-  }
+  };
 
   return (
     <div className="profile-banner">
@@ -43,8 +37,8 @@ const ProfileBanner: React.FC = () => {
         </p>
 
         <div className="banner-buttons">
-          <PlayButton onClick={handlePlayClick} label="Resume" />
-          <MoreInfoButton onClick={handleLinkedinClick} label="Linkedin" />
+          <PlayButton onClick={handlePlayClick} label="Resume / CV" />
+          <MoreInfoButton onClick={handleLinkedinClick} label="LinkedIn" />
         </div>
       </div>
     </div>
@@ -52,4 +46,3 @@ const ProfileBanner: React.FC = () => {
 };
 
 export default ProfileBanner;
-

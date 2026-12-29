@@ -6,8 +6,8 @@ import { getResearchInterests } from '../queries/getResearchInterests';
 
 const defaultInterests: ResearchInterest[] = [
   {
-    title: "AI in Healthcare & Digital Oncology",
-    description: "Developing computational models to detect pre-malignant lesions and malignant oral cancers early, optimizing patient triage and screening workflows.",
+    title: "Trustworthy AI Systems for Healthcare",
+    description: "Exploring reliable, fair, calibrated, and clinically accountable AI systems designed for safe deployment in medical and diagnostic workflows.",
     icon: "FaHeartbeat"
   },
   {

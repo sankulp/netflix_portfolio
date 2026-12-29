@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { FaHome, FaBriefcase, FaGraduationCap, FaTools, FaProjectDiagram, FaEnvelope, FaTrophy, FaBookOpen } from 'react-icons/fa';
+import { FaHome, FaBriefcase, FaGraduationCap, FaTools, FaProjectDiagram, FaEnvelope, FaTrophy, FaBookOpen, FaFileAlt } from 'react-icons/fa';
 import './Navbar.css';
 import netflixLogo from '../images/logo-2.png';
 import blueImage from '../images/blue.png';
@@ -44,6 +44,7 @@ const Navbar: React.FC = () => {
             <li><Link to="/research">Research</Link></li>
             <li><Link to="/conference-rankings">Conference Tracker</Link></li>
             <li><Link to="/journals">Journal Tracker</Link></li>
+            <li><Link to="/cv">CV</Link></li>
             <li><Link to="/contact-me">Contact</Link></li>
           </ul>
         </div>
@@ -73,6 +74,7 @@ const Navbar: React.FC = () => {
           <li><Link to="/research" onClick={closeSidebar}><FaProjectDiagram /> Research</Link></li>
           <li><Link to="/conference-rankings" onClick={closeSidebar}><FaTrophy /> Conference Tracker</Link></li>
           <li><Link to="/journals" onClick={closeSidebar}><FaBookOpen /> Journal Tracker</Link></li>
+          <li><Link to="/cv" onClick={closeSidebar}><FaFileAlt /> CV</Link></li>
           <li><Link to="/contact-me" onClick={closeSidebar}><FaEnvelope /> Contact</Link></li>
         </ul>
       </div>

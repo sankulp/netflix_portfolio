@@ -42,17 +42,21 @@
 }
 
 .skill-name {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  display: block;
+  text-align: center;
+  line-height: 1.4;
 }
 
 .letter {
   display: inline-block;
-  white-space: pre;
   opacity: 0;
   transform: translateY(-20px);
   animation: dropIn 0.5s forwards ease-out;
+}
+
+.letter-space {
+  display: inline-block;
+  width: 0.32em;
 }
 
 @keyframes dropIn {

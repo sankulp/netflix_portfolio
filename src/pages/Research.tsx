@@ -14,9 +14,9 @@ const Research: React.FC = () => {
       </div>
 
       <div className="research-main-card">
-        <h3>AI-Driven Healthcare &amp; Medical Imaging Research</h3>
+        <h3>Trustworthy AI Systems for Healthcare</h3>
         <p className="research-lead-text">
-          My research focuses on designing reliable, interpretable machine learning and deep learning systems for healthcare diagnostics and clinical decision support. By uniting computer vision, modern neural architectures, and multimodal clinical data, I aim to translate academic AI research into practical, trustworthy medical tools.
+          My research focuses on building trustworthy AI systems for healthcare — designing models that are not only accurate, but also explainable, calibrated, robust, and clinically reliable. I am actively exploring how transparent deep learning and multimodal clinical architectures can support real-world medical diagnostics and decision-making.
         </p>
 
         <div className="research-pillars">
@@ -30,14 +30,14 @@ const Research: React.FC = () => {
           <div className="pillar-card">
             <h4><FaLightbulb color="#e50914" style={{ marginRight: 8 }} /> Area of Interest</h4>
             <p>
-              Explainable AI in clinical settings, multimodal foundation models, self-supervised learning on limited medical datasets, generative AI, and edge-deployable healthcare systems.
+              Trustworthy &amp; Explainable AI (XAI), uncertainty estimation, robustness under distribution shift, multimodal foundation models, and edge-deployable healthcare systems.
             </p>
           </div>
 
           <div className="pillar-card">
             <h4><FaMicroscope color="#e50914" style={{ marginRight: 8 }} /> Area of Research</h4>
             <p>
-              AI-assisted oral cancer and oncology detection, early lesion classification, histopathological &amp; photographic tissue analysis, and clinically grounded risk stratification.
+              Trustworthy AI systems for healthcare — building interpretable, reliable, and clinically grounded AI workflows across medical imaging, oncology screening, and clinical decision support.
             </p>
           </div>
         </div>

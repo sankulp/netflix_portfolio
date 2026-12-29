@@ -118,11 +118,15 @@ const Skills: React.FC = () => {
               <div key={idx} className="skill-card">
                 <div className="icon">{getSkillIcon(skill)}</div>
                 <h3 className="skill-name">
-                  {skill.name.split('').map((letter: string, i: number) => (
-                    <span key={i} className="letter" style={{ animationDelay: `${i * 0.05}s` }}>
-                      {letter === ' ' ? '\u00A0' : letter}
-                    </span>
-                  ))}
+                  {skill.name.split('').map((letter: string, i: number) =>
+                    letter === ' ' ? (
+                      <span key={i} className="letter-space" aria-hidden="true" />
+                    ) : (
+                      <span key={i} className="letter" style={{ animationDelay: `${i * 0.05}s` }}>
+                        {letter}
+                      </span>
+                    )
+                  )}
                 </h3>
                 <p className="skill-description">{skill.description}</p>
               </div>
